@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-11-23T10:32:13+09:00",
+  "updated_at": "2026-11-30T10:32:00+09:00",
   "entries": {
     "\"베이컨깍두기볶음밥": {
       "zh": "培根萝卜块炒饭",
@@ -112,6 +112,17 @@
       "source": "deepseek-two-pass",
       "search_confirmed": true,
       "confidence": "high"
+    },
+    "&통새우튀김": {
+      "zh": "炸整虾",
+      "en": "Deep-fried Whole Shrimp",
+      "note_zh": "整只大虾裹粉油炸（통 表示整只/完整）",
+      "note_en": "Whole shrimp, battered and deep-fried (통 = whole)",
+      "learned_at": "2026-11-30",
+      "source": "deepseek-two-pass",
+      "search_confirmed": false,
+      "review_verdict": "revise",
+      "confidence": "medium"
     },
     "&함박스테이크": {
       "zh": "汉堡牛排",
@@ -1362,7 +1373,7 @@
       "note_en": "Baby potatoes braised in soy sauce and sugar",
       "learned_at": "2026-05-04",
       "source": "deepseek-two-pass",
-      "search_confirmed": true,
+      "search_confirmed": false,
       "confidence": "high"
     },
     "감자채볶음": {
@@ -1402,7 +1413,7 @@
       "note_en": "Made with shredded potatoes",
       "learned_at": "2026-05-25",
       "source": "deepseek-two-pass",
-      "search_confirmed": true,
+      "search_confirmed": false,
       "confidence": "high"
     },
     "감자채치즈전": {
@@ -1414,6 +1425,17 @@
       "source": "deepseek-two-pass",
       "search_confirmed": true,
       "confidence": "high"
+    },
+    "감자탕집볶음밥": {
+      "zh": "土豆排骨汤炒饭",
+      "en": "Gamjatang Fried Rice",
+      "note_zh": "土豆排骨汤（감자탕）风味的炒饭，通常用汤底拌炒或配汤食用",
+      "note_en": "Fried rice in the style of gamjatang (potato and pork backbone soup), typically stir-fried with or served alongside the broth",
+      "learned_at": "2026-11-30",
+      "source": "deepseek-two-pass",
+      "search_confirmed": false,
+      "review_verdict": "revise",
+      "confidence": "medium"
     },
     "감자튀김": {
       "zh": "炸薯条",
@@ -1582,7 +1604,7 @@
       "note_en": "Geonparae is dried laver, bokkeum means stir-fried",
       "learned_at": "2026-05-04",
       "source": "deepseek-two-pass",
-      "search_confirmed": true,
+      "search_confirmed": false,
       "confidence": "medium"
     },
     "게살스프": {
@@ -1762,7 +1784,7 @@
       "note_en": "Soft steamed egg, often served as a side dish",
       "learned_at": "2026-05-18",
       "source": "deepseek-two-pass",
-      "search_confirmed": true,
+      "search_confirmed": false,
       "confidence": "high"
     },
     "계란탕": {
@@ -1822,7 +1844,7 @@
       "note_en": "Deep-fried sweet potato patty",
       "learned_at": "2026-05-11",
       "source": "deepseek-two-pass",
-      "search_confirmed": true,
+      "search_confirmed": false,
       "confidence": "high"
     },
     "고구마곤약조림": {
@@ -2066,7 +2088,7 @@
       "note_en": "Meatballs braised in soy sauce and sugar",
       "learned_at": "2026-07-27",
       "source": "deepseek-two-pass",
-      "search_confirmed": true,
+      "search_confirmed": false,
       "confidence": "high"
     },
     "고기국수": {
@@ -2180,6 +2202,17 @@
       "search_confirmed": true,
       "confidence": "high"
     },
+    "고깃집볶음밥&계란후라이": {
+      "zh": "烤肉店炒饭配煎蛋",
+      "en": "BBQ Restaurant Fried Rice with Fried Egg",
+      "note_zh": "炒饭上放煎蛋，烤肉店常见主食",
+      "note_en": "Fried rice topped with a fried egg, common at BBQ restaurants",
+      "learned_at": "2026-11-30",
+      "source": "deepseek-two-pass",
+      "search_confirmed": false,
+      "review_verdict": "confirm",
+      "confidence": "high"
+    },
     "고들빼기무침": {
       "zh": "苦菜拌",
       "en": "Seasoned Godulbaegi",
@@ -2277,7 +2310,7 @@
       "note_en": "Blanched and seasoned with sauce",
       "learned_at": "2026-05-25",
       "source": "deepseek-two-pass",
-      "search_confirmed": true,
+      "search_confirmed": false,
       "confidence": "medium"
     },
     "고사리들깨나물": {
@@ -2501,6 +2534,17 @@
       "search_confirmed": true,
       "confidence": "high"
     },
+    "고추참치덮밥": {
+      "zh": "辣金枪鱼盖饭",
+      "en": "Spicy Tuna Rice Bowl",
+      "note_zh": "用辣椒（酱）炒金枪鱼后盖在米饭上的盖饭",
+      "note_en": "Spicy chili tuna served over rice",
+      "learned_at": "2026-11-30",
+      "source": "deepseek-two-pass",
+      "search_confirmed": false,
+      "review_verdict": "revise",
+      "confidence": "medium"
+    },
     "고추참치마요덮밥": {
       "zh": "辣吞拿鱼蛋黄酱盖饭",
       "en": "Spicy Tuna Mayo Rice Bowl",
@@ -2558,7 +2602,7 @@
       "note_en": "Seasoned with gochujang and garlic",
       "learned_at": "2026-04-27",
       "source": "deepseek-two-pass",
-      "search_confirmed": true,
+      "search_confirmed": false,
       "confidence": "medium"
     },
     "고칼슘우유": {
@@ -2788,8 +2832,19 @@
       "note_en": "Crispy outside, juicy inside",
       "learned_at": "2026-05-18",
       "source": "deepseek-two-pass",
-      "search_confirmed": true,
+      "search_confirmed": false,
       "confidence": "high"
+    },
+    "군만두&꽃빵튀김": {
+      "zh": "炸饺子&炸花卷",
+      "en": "Fried Dumplings & Fried Flower Buns",
+      "note_zh": "炸制饺子配炸花卷（꽃빵即花卷/银丝卷类面点）",
+      "note_en": "Fried dumplings with fried flower buns (kkot-ppang, a twisted steamed-then-fried bun)",
+      "learned_at": "2026-11-30",
+      "source": "deepseek-two-pass",
+      "search_confirmed": false,
+      "review_verdict": "revise",
+      "confidence": "medium"
     },
     "군만두튀김": {
       "zh": "炸饺子",
@@ -3084,6 +3139,17 @@
       "review_verdict": "confirm",
       "confidence": "high"
     },
+    "기선주의제육볶음": {
+      "zh": "辣炒猪肉",
+      "en": "Spicy Stir-fried Pork",
+      "note_zh": "猪肉与蔬菜用辣酱翻炒",
+      "note_en": "Pork and vegetables stir-fried in spicy sauce",
+      "learned_at": "2026-11-30",
+      "source": "deepseek-two-pass",
+      "search_confirmed": false,
+      "review_verdict": "no_signal",
+      "confidence": "low"
+    },
     "기장밥": {
       "zh": "小米饭",
       "en": "Millet Rice",
@@ -3231,7 +3297,7 @@
       "note_en": "Seaweed rolls fried and coated in sweet-spicy sauce",
       "learned_at": "2026-08-31",
       "source": "deepseek-two-pass",
-      "search_confirmed": true,
+      "search_confirmed": false,
       "confidence": "high"
     },
     "김말이튀김": {
@@ -3371,7 +3437,7 @@
       "note_en": "Pan-fried kimchi batter",
       "learned_at": "2026-05-04",
       "source": "deepseek-two-pass",
-      "search_confirmed": true,
+      "search_confirmed": false,
       "confidence": "high"
     },
     "김치제육덮밥": {
@@ -3511,7 +3577,7 @@
       "note_en": "Korean-Chinese style fried meatballs in sweet and spicy sauce",
       "learned_at": "2026-05-04",
       "source": "deepseek-two-pass",
-      "search_confirmed": true,
+      "search_confirmed": false,
       "confidence": "medium"
     },
     "깐풍치킨": {
@@ -3791,7 +3857,7 @@
       "note_en": "Korean sweet pancake filled with sugar, cinnamon, etc.",
       "learned_at": "2026-04-27",
       "source": "deepseek-two-pass",
-      "search_confirmed": true,
+      "search_confirmed": false,
       "confidence": "medium"
     },
     "꽈리고추계란장조림": {
@@ -3801,7 +3867,7 @@
       "note_en": "A Korean side dish made by braising wrinkled green chili peppers and eggs in soy sauce-based seasoning.",
       "learned_at": "2026-06-29",
       "source": "deepseek-two-pass",
-      "search_confirmed": true,
+      "search_confirmed": false,
       "confidence": "medium"
     },
     "꽈리고추멸치볶음": {
@@ -4132,7 +4198,7 @@
       "note_en": "A soup made with shepherd's purse and soybean paste",
       "learned_at": "2026-04-20",
       "source": "deepseek-two-pass",
-      "search_confirmed": true,
+      "search_confirmed": false,
       "confidence": "high"
     },
     "너비아니": {
@@ -4962,7 +5028,7 @@
       "note_en": "Stir-fried thinly sliced pork belly with bean sprouts over rice",
       "learned_at": "2026-07-13",
       "source": "deepseek-two-pass",
-      "search_confirmed": true,
+      "search_confirmed": false,
       "confidence": "high"
     },
     "대패삼겹숙주덮밥": {
@@ -5522,7 +5588,7 @@
       "note_en": "Spicy stew with pork, gochujang, tofu, and vegetables",
       "learned_at": "2026-10-12",
       "source": "deepseek-two-pass",
-      "search_confirmed": true,
+      "search_confirmed": false,
       "confidence": "high"
     },
     "돈육곤드레밥&부추양념장": {
@@ -5686,6 +5752,17 @@
       "search_confirmed": true,
       "confidence": "high"
     },
+    "돈육찹스테이크": {
+      "zh": "猪肉炒牛排",
+      "en": "Pork Chop Steak",
+      "note_zh": "돈육찹스테이크 是韩式西餐中的猪肉排（돈육찹）配牛排酱汁的做法；中文“猪肉炒牛排”易被误解为猪肉炒牛肉，建议按原意理解为“猪排配牛排酱”。",
+      "note_en": "Don-yuk chop steak is a Korean-style Western dish of pork chop served with steak sauce; the Chinese name '猪肉炒牛排' can be misread as pork stir-fried with beef.",
+      "learned_at": "2026-11-30",
+      "source": "deepseek-two-pass",
+      "search_confirmed": false,
+      "review_verdict": "revise",
+      "confidence": "medium"
+    },
     "돈육카레덮밥": {
       "zh": "猪肉咖喱盖饭",
       "en": "Pork Curry Rice Bowl",
@@ -5756,6 +5833,17 @@
       "search_confirmed": true,
       "confidence": "high"
     },
+    "돌나물&초장": {
+      "zh": "垂盆草配醋酱",
+      "en": "Stonecrop with Vinegar Gochujang Sauce",
+      "note_zh": "垂盆草生菜配醋辣椒酱蘸食",
+      "note_en": "Fresh stonecrop served with vinegar-based gochujang dip",
+      "learned_at": "2026-11-30",
+      "source": "deepseek-two-pass",
+      "search_confirmed": false,
+      "review_verdict": "confirm",
+      "confidence": "high"
+    },
     "돌나물겉절이": {
       "zh": "凉拌石耳菜",
       "en": "Seasoned Stonecrop Salad",
@@ -5813,7 +5901,7 @@
       "note_en": "Made with tofu and minced meat, served with ketchup",
       "learned_at": "2026-07-06",
       "source": "deepseek-two-pass",
-      "search_confirmed": true,
+      "search_confirmed": false,
       "confidence": "high"
     },
     "동그랑땡*케첩": {
@@ -6084,7 +6172,7 @@
       "note_en": "Stir-fried pork and bean sprouts over rice",
       "learned_at": "2026-06-01",
       "source": "deepseek-two-pass",
-      "search_confirmed": true,
+      "search_confirmed": false,
       "confidence": "high"
     },
     "돼지고김치볶음": {
@@ -6225,7 +6313,7 @@
       "note_en": "Tofu soup seasoned with soybean paste",
       "learned_at": "2026-06-15",
       "source": "deepseek-two-pass",
-      "search_confirmed": true,
+      "search_confirmed": false,
       "confidence": "medium"
     },
     "두부조림": {
@@ -6395,7 +6483,7 @@
       "note_en": "Shredded radish with perilla seed powder, garlic, and salt",
       "learned_at": "2026-10-19",
       "source": "deepseek-two-pass",
-      "search_confirmed": true,
+      "search_confirmed": false,
       "confidence": "medium"
     },
     "들깨미역국": {
@@ -6880,6 +6968,17 @@
       "search_confirmed": true,
       "confidence": "medium"
     },
+    "뚝배기김치우동": {
+      "zh": "砂锅泡菜乌冬面",
+      "en": "Kimchi Udon in Stone Pot",
+      "note_zh": "泡菜与乌冬面在砂锅中煮制",
+      "note_en": "Udon noodles with kimchi cooked in a stone pot",
+      "learned_at": "2026-11-30",
+      "source": "deepseek-two-pass",
+      "search_confirmed": false,
+      "review_verdict": "confirm",
+      "confidence": "high"
+    },
     "뚝배기돈육불고기&당면&계란후라이": {
       "zh": "砂锅猪肉炒粉丝配煎蛋",
       "en": "Pork Bulgogi with Glass Noodles and Fried Egg in a Hot Pot",
@@ -7191,6 +7290,17 @@
       "search_confirmed": true,
       "confidence": "medium"
     },
+    "로제스파게티": {
+      "zh": "玫瑰意面",
+      "en": "Rose Spaghetti",
+      "note_zh": "番茄奶油酱拌意大利面",
+      "note_en": "Spaghetti in tomato-cream sauce",
+      "learned_at": "2026-11-30",
+      "source": "deepseek-two-pass",
+      "search_confirmed": false,
+      "review_verdict": "confirm",
+      "confidence": "high"
+    },
     "로제오므라이스&휠터치소세지": {
       "zh": "玫瑰酱蛋包饭配车轮香肠",
       "en": "Rosé Omurice & Wheel Sausage",
@@ -7279,7 +7389,7 @@
       "note_en": "Wrapped pork with garlic",
       "learned_at": "2026-05-18",
       "source": "deepseek-two-pass",
-      "search_confirmed": true,
+      "search_confirmed": false,
       "confidence": "high"
     },
     "마늘보쌈&상추쌈": {
@@ -7299,7 +7409,7 @@
       "note_en": "Blanched garlic scapes mixed with gochujang sauce",
       "learned_at": "2026-05-04",
       "source": "deepseek-two-pass",
-      "search_confirmed": true,
+      "search_confirmed": false,
       "confidence": "high"
     },
     "마늘종어묵볶음": {
@@ -7491,7 +7601,7 @@
       "note_en": "Soft tofu and minced pork in spicy sauce over rice",
       "learned_at": "2026-04-27",
       "source": "deepseek-two-pass",
-      "search_confirmed": true,
+      "search_confirmed": false,
       "confidence": "high"
     },
     "마파두부덮밥 계란양파국 맛초킹탕수육 땅콩꿀빵 감자채볶음 포기김치/깍두기 새우칩 그린샐러드 매실차": {
@@ -7503,6 +7613,17 @@
       "source": "deepseek-two-pass",
       "search_confirmed": true,
       "confidence": "medium"
+    },
+    "마파소고기가지덮밥": {
+      "zh": "麻婆牛肉茄子盖饭",
+      "en": "Mapo Beef Eggplant Rice Bowl",
+      "note_zh": "麻婆风味牛肉与茄子盖在米饭上",
+      "note_en": "Rice topped with mapo-style beef and eggplant",
+      "learned_at": "2026-11-30",
+      "source": "deepseek-two-pass",
+      "search_confirmed": false,
+      "review_verdict": "confirm",
+      "confidence": "high"
     },
     "만두&탕수육강정": {
       "zh": "饺子糖醋肉",
@@ -7671,7 +7792,7 @@
       "note_en": "Crab sticks and broccoli stir-fried together, light and savory.",
       "learned_at": "2026-09-28",
       "source": "deepseek-two-pass",
-      "search_confirmed": true,
+      "search_confirmed": false,
       "confidence": "high"
     },
     "맛살야채볶음": {
@@ -7771,7 +7892,7 @@
       "note_en": "Fish cake skewers simmered in spicy sauce",
       "learned_at": "2026-08-17",
       "source": "deepseek-two-pass",
-      "search_confirmed": true,
+      "search_confirmed": false,
       "confidence": "high"
     },
     "매운떡볶이": {
@@ -7891,7 +8012,7 @@
       "note_en": "Tofu braised with gochujang and soy sauce",
       "learned_at": "2026-05-04",
       "source": "deepseek-two-pass",
-      "search_confirmed": true,
+      "search_confirmed": false,
       "confidence": "high"
     },
     "매콤떡볶이": {
@@ -8213,7 +8334,7 @@
       "note_en": "Deep-fried bread with shrimp",
       "learned_at": "2026-06-08",
       "source": "deepseek-two-pass",
-      "search_confirmed": true,
+      "search_confirmed": false,
       "confidence": "high"
     },
     "멘츠까스*소스": {
@@ -8566,6 +8687,17 @@
       "search_confirmed": true,
       "confidence": "high"
     },
+    "모듬고로케": {
+      "zh": "综合可乐饼",
+      "en": "Assorted Croquettes",
+      "note_zh": "多种馅料混合的韩式可乐饼拼盘",
+      "note_en": "Platter of assorted Korean-style croquettes",
+      "learned_at": "2026-11-30",
+      "source": "deepseek-two-pass",
+      "search_confirmed": false,
+      "review_verdict": "confirm",
+      "confidence": "high"
+    },
     "모듬채소겉절이": {
       "zh": "什锦蔬菜凉拌菜",
       "en": "Assorted Fresh Vegetable Salad",
@@ -8727,6 +8859,17 @@
       "source": "deepseek-two-pass",
       "search_confirmed": false,
       "confidence": "medium"
+    },
+    "무짠치채무침": {
+      "zh": "萝卜缨拌菜",
+      "en": "Mu-jjanchi-chae Muchim (Radish Leaf Salad)",
+      "note_zh": "萝卜缨（무짠치채）焯水后加调料凉拌，待核对具体配方",
+      "note_en": "Blanched radish leaves seasoned as a salad; exact recipe to be verified",
+      "learned_at": "2026-11-30",
+      "source": "deepseek-two-pass",
+      "search_confirmed": false,
+      "review_verdict": "no_signal",
+      "confidence": "low"
     },
     "묵은지 삼겹 주먹밥 세트": {
       "zh": "陈年泡菜五花肉饭团套餐",
@@ -9186,7 +9329,7 @@
       "note_en": "Made with seaweed and beef",
       "learned_at": "2026-04-20",
       "source": "minimax-two-pass",
-      "search_confirmed": true,
+      "search_confirmed": false,
       "confidence": "high"
     },
     "미역줄기볶음": {
@@ -9196,7 +9339,7 @@
       "note_en": "Stir-fried with garlic and soy sauce",
       "learned_at": "2026-05-04",
       "source": "deepseek-two-pass",
-      "search_confirmed": true,
+      "search_confirmed": false,
       "confidence": "medium"
     },
     "미역초무침": {
@@ -9891,6 +10034,17 @@
       "search_confirmed": true,
       "confidence": "medium"
     },
+    "베이컨마늘볶음밥&계란후라이": {
+      "zh": "培根蒜香炒饭配煎蛋",
+      "en": "Bacon Garlic Fried Rice with Fried Egg",
+      "note_zh": "培根与蒜末炒饭，上盖煎蛋",
+      "note_en": "Fried rice with bacon and garlic, topped with a fried egg",
+      "learned_at": "2026-11-30",
+      "source": "deepseek-two-pass",
+      "search_confirmed": false,
+      "review_verdict": "confirm",
+      "confidence": "high"
+    },
     "베이컨마늘필라프": {
       "zh": "培根大蒜炒饭",
       "en": "Bacon Garlic Pilaf",
@@ -9961,6 +10115,17 @@
       "search_confirmed": true,
       "confidence": "high"
     },
+    "병아리콩크림스프": {
+      "zh": "鹰嘴豆奶油浓汤",
+      "en": "Chickpea Cream Soup",
+      "note_zh": "以鹰嘴豆和奶油熬制的浓汤",
+      "note_en": "Creamy soup made with chickpeas and cream",
+      "learned_at": "2026-11-30",
+      "source": "deepseek-two-pass",
+      "search_confirmed": false,
+      "review_verdict": "confirm",
+      "confidence": "high"
+    },
     "보리밥": {
       "zh": "大麦饭",
       "en": "Barley Rice",
@@ -9998,7 +10163,7 @@
       "note_en": "A type of kimchi made by wrapping seasoned filling in cabbage leaves",
       "learned_at": "2026-07-06",
       "source": "deepseek-two-pass",
-      "search_confirmed": true,
+      "search_confirmed": false,
       "confidence": "medium"
     },
     "보코치니토마토샐러드": {
@@ -10119,6 +10284,17 @@
       "learned_at": "2026-06-22",
       "source": "deepseek-two-pass",
       "search_confirmed": false,
+      "confidence": "high"
+    },
+    "봄동겉절이": {
+      "zh": "春白菜拌菜",
+      "en": "Spring Cabbage Geotjeori",
+      "note_zh": "春季白菜用辣椒粉等调料现拌的鲜辣小菜",
+      "note_en": "Fresh spring cabbage tossed with chili powder and seasonings",
+      "learned_at": "2026-11-30",
+      "source": "deepseek-two-pass",
+      "search_confirmed": false,
+      "review_verdict": "confirm",
       "confidence": "high"
     },
     "봉밀가리북식만둣국": {
@@ -10619,7 +10795,7 @@
       "note_en": "Seasoned with garlic and soy sauce",
       "learned_at": "2026-05-25",
       "source": "deepseek-two-pass",
-      "search_confirmed": true,
+      "search_confirmed": false,
       "confidence": "high"
     },
     "브로콜리참깨무침": {
@@ -10769,7 +10945,7 @@
       "note_en": "Buckwheat noodles mixed with spicy sauce and vegetables",
       "learned_at": "2026-11-09",
       "source": "deepseek-two-pass",
-      "search_confirmed": true,
+      "search_confirmed": false,
       "confidence": "medium"
     },
     "비빔물냉면": {
@@ -10941,7 +11117,7 @@
       "note_en": "Stew made with soybean pulp and kimchi",
       "learned_at": "2026-06-08",
       "source": "deepseek-two-pass",
-      "search_confirmed": true,
+      "search_confirmed": false,
       "confidence": "high"
     },
     "비타민겉절이": {
@@ -11091,7 +11267,7 @@
       "note_en": "Beef bone broth with dried cabbage (ugeoji)",
       "learned_at": "2026-04-27",
       "source": "deepseek-two-pass",
-      "search_confirmed": true,
+      "search_confirmed": false,
       "confidence": "medium"
     },
     "사골우거지탕 오믈렛 햄마늘종볶음 깻잎지무침 흑미밥 배추김치 양배추샐러드": {
@@ -11222,6 +11398,17 @@
       "learned_at": "2026-05-11",
       "source": "deepseek-two-pass",
       "search_confirmed": true,
+      "confidence": "high"
+    },
+    "산고추절임": {
+      "zh": "腌青辣椒",
+      "en": "Pickled Green Chilies",
+      "note_zh": "青辣椒用酱油或醋腌制而成的酱菜",
+      "note_en": "Green chilies pickled in soy sauce or vinegar.",
+      "learned_at": "2026-11-30",
+      "source": "deepseek-two-pass",
+      "search_confirmed": false,
+      "review_verdict": "confirm",
       "confidence": "high"
     },
     "산고추지": {
@@ -11373,6 +11560,17 @@
       "source": "deepseek-two-pass",
       "search_confirmed": true,
       "confidence": "high"
+    },
+    "삼겹살고추장볶음&상추쌈": {
+      "zh": "辣椒酱炒五花肉配生菜包",
+      "en": "Spicy Pork Belly Stir-fry with Lettuce Wraps",
+      "note_zh": "五花肉用辣椒酱炒制，配生菜包食",
+      "note_en": "Pork belly stir-fried in chili paste, served with lettuce wraps",
+      "learned_at": "2026-11-30",
+      "source": "deepseek-two-pass",
+      "search_confirmed": false,
+      "review_verdict": "revise",
+      "confidence": "medium"
     },
     "삼겹살구이": {
       "zh": "烤五花肉",
@@ -11706,6 +11904,17 @@
       "search_confirmed": false,
       "confidence": "high"
     },
+    "새우가스*타르소스": {
+      "zh": "虾仁塔塔酱",
+      "en": "Shrimp with Tartar Sauce",
+      "note_zh": "炸虾配塔塔酱",
+      "note_en": "Fried shrimp served with tartar sauce",
+      "learned_at": "2026-11-30",
+      "source": "deepseek-two-pass",
+      "search_confirmed": false,
+      "review_verdict": "confirm",
+      "confidence": "high"
+    },
     "새우가스*타르타르소스": {
       "zh": "炸虾配塔塔酱",
       "en": "Shrimp Cutlet with Tartar Sauce",
@@ -11803,7 +12012,7 @@
       "note_en": "Skewered shrimp balls grilled and served with mustard sauce",
       "learned_at": "2026-04-20",
       "source": "deepseek-two-pass",
-      "search_confirmed": true,
+      "search_confirmed": false,
       "confidence": "high"
     },
     "새우볼꼬치&칠리소스": {
@@ -12255,7 +12464,7 @@
       "note_en": "Ox bone soup with thin wheat noodles",
       "learned_at": "2026-05-04",
       "source": "deepseek-two-pass",
-      "search_confirmed": true,
+      "search_confirmed": false,
       "confidence": "medium"
     },
     "설렁탕&소면사리": {
@@ -13140,7 +13349,7 @@
       "note_en": "Made with soft tofu and seafood or meat",
       "learned_at": "2026-04-20",
       "source": "deepseek-two-pass",
-      "search_confirmed": true,
+      "search_confirmed": false,
       "confidence": "high"
     },
     "순살감자탕": {
@@ -13391,7 +13600,7 @@
       "note_en": "Blanched spinach with garlic, soy sauce, and sesame oil",
       "learned_at": "2026-05-25",
       "source": "deepseek-two-pass",
-      "search_confirmed": true,
+      "search_confirmed": false,
       "confidence": "high"
     },
     "시금치된장국": {
@@ -13531,7 +13740,7 @@
       "note_en": "Konjac noodles tossed with veggies, tangy and spicy",
       "learned_at": "2026-09-07",
       "source": "deepseek-two-pass",
-      "search_confirmed": true,
+      "search_confirmed": false,
       "confidence": "high"
     },
     "실곤약초무침": {
@@ -13685,6 +13894,17 @@
       "search_confirmed": true,
       "confidence": "high"
     },
+    "씨앗꿀호떡": {
+      "zh": "蜂蜜籽糖饼",
+      "en": "Honey Seed Hotteok",
+      "note_zh": "韩式糖饼，内含蜂蜜与籽类坚果馅",
+      "note_en": "Korean sweet pancake filled with honey and seeds",
+      "learned_at": "2026-11-30",
+      "source": "deepseek-two-pass",
+      "search_confirmed": false,
+      "review_verdict": "confirm",
+      "confidence": "high"
+    },
     "아라비아따스파게티": {
       "zh": "阿拉伯意面",
       "en": "Arrabbiata Spaghetti",
@@ -13723,6 +13943,17 @@
       "learned_at": "2026-06-22",
       "source": "deepseek-two-pass",
       "search_confirmed": false,
+      "confidence": "high"
+    },
+    "아비꼬카레우동": {
+      "zh": "Abiko咖喱乌冬",
+      "en": "Abiko Curry Udon",
+      "note_zh": "咖喱汤底配乌冬面，品牌名Abiko保留",
+      "note_en": "Udon noodles in curry broth; brand name Abiko retained",
+      "learned_at": "2026-11-30",
+      "source": "deepseek-two-pass",
+      "search_confirmed": false,
+      "review_verdict": "confirm",
       "confidence": "high"
     },
     "아삭고추무침": {
@@ -13784,6 +14015,17 @@
       "source": "deepseek-two-pass",
       "search_confirmed": false,
       "confidence": "high"
+    },
+    "아쿠아돈까스": {
+      "zh": "水原炸猪排",
+      "en": "Suwon Pork Cutlet",
+      "note_zh": "“아쿠아”指水原（Suwon）的缩写，是当地炸猪排的常见叫法；原译漏掉了这一地名限定。",
+      "note_en": "'아쿠아' is a local shorthand for Suwon; the original translation dropped this place-name qualifier.",
+      "learned_at": "2026-11-30",
+      "source": "deepseek-two-pass",
+      "search_confirmed": false,
+      "review_verdict": "revise",
+      "confidence": "medium"
     },
     "안동찜닭": {
       "zh": "安东炖鸡",
@@ -14637,6 +14879,17 @@
       "search_confirmed": true,
       "confidence": "high"
     },
+    "연근유자청무침": {
+      "zh": "莲藕柚子蜜拌",
+      "en": "Lotus Root Salad with Yuja Cheong",
+      "note_zh": "莲藕切片焯水后拌柚子清（柚子蜜），酸甜爽脆。",
+      "note_en": "Sliced lotus root tossed with yuja cheong (yuja marmalade), sweet and tangy.",
+      "learned_at": "2026-11-30",
+      "source": "deepseek-two-pass",
+      "search_confirmed": false,
+      "review_verdict": "revise",
+      "confidence": "medium"
+    },
     "연근유자초절임": {
       "zh": "柚子腌藕片",
       "en": "Yuzu-Pickled Lotus Root",
@@ -14934,7 +15187,7 @@
       "note_en": "Japanese savory pancake with vegetables and seafood",
       "learned_at": "2026-05-11",
       "source": "deepseek-two-pass",
-      "search_confirmed": true,
+      "search_confirmed": false,
       "confidence": "high"
     },
     "오돈불고기": {
@@ -14964,7 +15217,7 @@
       "note_en": "Orange juice mixed with carbonated water",
       "learned_at": "2026-06-29",
       "source": "deepseek-two-pass",
-      "search_confirmed": true,
+      "search_confirmed": false,
       "confidence": "medium"
     },
     "오렌지주스팩": {
@@ -15204,7 +15457,7 @@
       "note_en": "Seasoned with vinegar and chili paste",
       "learned_at": "2026-05-18",
       "source": "deepseek-two-pass",
-      "search_confirmed": true,
+      "search_confirmed": false,
       "confidence": "high"
     },
     "오이소박이": {
@@ -15224,7 +15477,7 @@
       "note_en": "Salted and seasoned with sauce",
       "learned_at": "2026-05-04",
       "source": "deepseek-two-pass",
-      "search_confirmed": true,
+      "search_confirmed": false,
       "confidence": "high"
     },
     "오이참깨무침": {
@@ -15254,7 +15507,7 @@
       "note_en": "Marinated with vinegar, sugar, and salt",
       "learned_at": "2026-04-27",
       "source": "deepseek-two-pass",
-      "search_confirmed": true,
+      "search_confirmed": false,
       "confidence": "high"
     },
     "오이피클/맛김치": {
@@ -15296,6 +15549,17 @@
       "source": "deepseek-two-pass",
       "search_confirmed": true,
       "confidence": "high"
+    },
+    "오징어가스&칠리소스": {
+      "zh": "鱿鱼炸物配辣椒酱",
+      "en": "Fried Squid with Chili Sauce",
+      "note_zh": "鱿鱼裹粉油炸，佐辣椒酱",
+      "note_en": "Battered fried squid served with chili sauce",
+      "learned_at": "2026-11-30",
+      "source": "deepseek-two-pass",
+      "search_confirmed": false,
+      "review_verdict": "revise",
+      "confidence": "medium"
     },
     "오징어가스&타르타르": {
       "zh": "炸鱿鱼配塔塔酱",
@@ -15739,7 +16003,7 @@
       "note_en": "Large dumplings simmered with vegetables and meat",
       "learned_at": "2026-07-06",
       "source": "deepseek-two-pass",
-      "search_confirmed": true,
+      "search_confirmed": false,
       "confidence": "high"
     },
     "왕만두찜": {
@@ -15829,7 +16093,7 @@
       "note_en": "Udon noodle soup served with rice",
       "learned_at": "2026-05-18",
       "source": "deepseek-two-pass",
-      "search_confirmed": true,
+      "search_confirmed": false,
       "confidence": "high"
     },
     "우동장국": {
@@ -16229,7 +16493,7 @@
       "note_en": "Made with vinegared rice wrapped in fried tofu skin",
       "learned_at": "2026-04-20",
       "source": "deepseek-two-pass",
-      "search_confirmed": true,
+      "search_confirmed": false,
       "confidence": "high"
     },
     "유부팽이장국": {
@@ -16393,6 +16657,17 @@
       "search_confirmed": true,
       "confidence": "medium"
     },
+    "일식우삼겹덮밥": {
+      "zh": "日式牛五花盖饭",
+      "en": "Japanese-style Beef Belly Rice Bowl",
+      "note_zh": "牛五花肉配日式酱汁盖在米饭上",
+      "note_en": "Beef belly with Japanese-style sauce over rice",
+      "learned_at": "2026-11-30",
+      "source": "deepseek-two-pass",
+      "search_confirmed": false,
+      "review_verdict": "confirm",
+      "confidence": "high"
+    },
     "일식카레라이스": {
       "zh": "日式咖喱饭",
       "en": "Japanese Curry Rice",
@@ -16431,6 +16706,17 @@
       "learned_at": "2026-05-18",
       "source": "deepseek-two-pass",
       "search_confirmed": true,
+      "confidence": "high"
+    },
+    "자스민차": {
+      "zh": "茉莉花茶",
+      "en": "Jasmine Tea",
+      "note_zh": "茉莉花窨制的花茶，冲泡饮用。",
+      "note_en": "Scented tea made with jasmine blossoms, served brewed.",
+      "learned_at": "2026-11-30",
+      "source": "deepseek-two-pass",
+      "search_confirmed": false,
+      "review_verdict": "confirm",
       "confidence": "high"
     },
     "자장면": {
@@ -17124,6 +17410,17 @@
       "search_confirmed": true,
       "confidence": "medium"
     },
+    "중국식오이무침": {
+      "zh": "中式拌黄瓜",
+      "en": "Chinese-style Cucumber Salad",
+      "note_zh": "黄瓜切片或拍碎，以中式调味料凉拌。",
+      "note_en": "Sliced or smashed cucumber tossed with Chinese-style seasonings.",
+      "learned_at": "2026-11-30",
+      "source": "deepseek-two-pass",
+      "search_confirmed": false,
+      "review_verdict": "confirm",
+      "confidence": "high"
+    },
     "중국식오이탕탕이": {
       "zh": "中式拍黄瓜",
       "en": "Chinese-style Smashed Cucumber",
@@ -17261,7 +17558,7 @@
       "note_en": "Spicy stir-fried chicken with cheese, mixed with rice on a hot plate.",
       "learned_at": "2026-04-20",
       "source": "deepseek-two-pass",
-      "search_confirmed": true,
+      "search_confirmed": false,
       "confidence": "medium"
     },
     "진미채마늘쫑무침": {
@@ -17524,6 +17821,17 @@
       "search_confirmed": true,
       "confidence": "medium"
     },
+    "찰흑미밥": {
+      "zh": "黑糯米飯",
+      "en": "Black Glutinous Rice",
+      "note_zh": "黑糯米蒸煮而成的米饭",
+      "note_en": "Steamed black glutinous rice.",
+      "learned_at": "2026-11-30",
+      "source": "deepseek-two-pass",
+      "search_confirmed": false,
+      "review_verdict": "revise",
+      "confidence": "medium"
+    },
     "참기름콩나물무침": {
       "zh": "香油拌豆芽",
       "en": "Bean Sprouts with Sesame Oil",
@@ -17571,7 +17879,7 @@
       "note_en": "Seasoned with vinegar and gochujang",
       "learned_at": "2026-05-04",
       "source": "deepseek-two-pass",
-      "search_confirmed": true,
+      "search_confirmed": false,
       "confidence": "medium"
     },
     "참나물유자청무침": {
@@ -18203,7 +18511,7 @@
       "note_en": "Mung bean jelly strips tossed in seasoning",
       "learned_at": "2026-06-15",
       "source": "deepseek-two-pass",
-      "search_confirmed": true,
+      "search_confirmed": false,
       "confidence": "high"
     },
     "체다치즈쏘야밥버거": {
@@ -18556,7 +18864,7 @@
       "note_en": "Pork cutlet with cheese, served with fried shrimp",
       "learned_at": "2026-05-18",
       "source": "deepseek-two-pass",
-      "search_confirmed": true,
+      "search_confirmed": false,
       "confidence": "high"
     },
     "치즈돈까스": {
@@ -18777,7 +19085,7 @@
       "note_en": "Breaded and deep-fried chicken breast",
       "learned_at": "2026-06-22",
       "source": "deepseek-two-pass",
-      "search_confirmed": true,
+      "search_confirmed": false,
       "confidence": "high"
     },
     "치킨가스 정식": {
@@ -18919,7 +19227,7 @@
       "note_en": "Fried chicken bites served with mustard dip",
       "learned_at": "2026-08-31",
       "source": "deepseek-two-pass",
-      "search_confirmed": true,
+      "search_confirmed": false,
       "confidence": "high"
     },
     "치킨너겟*스위트칠리소스": {
@@ -19383,6 +19691,17 @@
       "learned_at": "2026-06-15",
       "source": "deepseek-two-pass",
       "search_confirmed": true,
+      "confidence": "medium"
+    },
+    "콘오징어핫바": {
+      "zh": "玉米鱿鱼热狗",
+      "en": "Corn Squid Hot Bar",
+      "note_zh": "玉米面糊裹鱿鱼的热狗棒",
+      "note_en": "Hot bar with squid in corn batter",
+      "learned_at": "2026-11-30",
+      "source": "deepseek-two-pass",
+      "search_confirmed": false,
+      "review_verdict": "revise",
       "confidence": "medium"
     },
     "콘요구르트바": {
@@ -19874,7 +20193,7 @@
       "note_en": "Made with tomato sauce and spaghetti",
       "learned_at": "2026-07-20",
       "source": "deepseek-two-pass",
-      "search_confirmed": true,
+      "search_confirmed": false,
       "confidence": "high"
     },
     "토마토스파게티&함박스테이크": {
@@ -19997,6 +20316,17 @@
       "search_confirmed": false,
       "review_verdict": "revise",
       "confidence": "medium"
+    },
+    "튀김어묵우동": {
+      "zh": "炸鱼饼乌冬面",
+      "en": "Fried Fish Cake Udon",
+      "note_zh": "乌冬面配炸鱼饼",
+      "note_en": "Udon noodles with fried fish cake",
+      "learned_at": "2026-11-30",
+      "source": "deepseek-two-pass",
+      "search_confirmed": false,
+      "review_verdict": "confirm",
+      "confidence": "high"
     },
     "트러플감자튀김&케찹": {
       "zh": "松露薯条配番茄酱",
@@ -20316,7 +20646,7 @@
       "note_en": "Made with fusilli pasta",
       "learned_at": "2026-05-25",
       "source": "deepseek-two-pass",
-      "search_confirmed": true,
+      "search_confirmed": false,
       "confidence": "high"
     },
     "푸젠볶음밥": {
@@ -20700,6 +21030,17 @@
       "search_confirmed": false,
       "confidence": "high"
     },
+    "핫도그*케찹": {
+      "zh": "热狗（番茄酱）",
+      "en": "Hot Dog with Ketchup",
+      "note_zh": "热狗肠夹入面包，挤上番茄酱。",
+      "note_en": "Hot dog sausage in a bun, topped with ketchup.",
+      "learned_at": "2026-11-30",
+      "source": "deepseek-two-pass",
+      "search_confirmed": false,
+      "review_verdict": "confirm",
+      "confidence": "high"
+    },
     "핫도그*케첩": {
       "zh": "热狗配番茄酱",
       "en": "Hot Dog with Ketchup",
@@ -20738,6 +21079,17 @@
       "learned_at": "2026-07-06",
       "source": "deepseek-two-pass",
       "search_confirmed": true,
+      "confidence": "high"
+    },
+    "해물누룽지탕": {
+      "zh": "海鲜锅巴汤",
+      "en": "Seafood Rice Crust Soup",
+      "note_zh": "海鲜与锅巴入汤，锅巴香脆",
+      "note_en": "Seafood with crispy rice crust in soup",
+      "learned_at": "2026-11-30",
+      "source": "deepseek-two-pass",
+      "search_confirmed": false,
+      "review_verdict": "confirm",
       "confidence": "high"
     },
     "해물마파두부덮밥": {
@@ -21057,7 +21409,7 @@
       "note_en": "Topped with ham and mayonnaise",
       "learned_at": "2026-06-29",
       "source": "deepseek-two-pass",
-      "search_confirmed": true,
+      "search_confirmed": false,
       "confidence": "high"
     },
     "햄마요컵밥": {
@@ -21138,6 +21490,17 @@
       "learned_at": "2026-04-20",
       "source": "deepseek-two-pass",
       "search_confirmed": true,
+      "confidence": "high"
+    },
+    "햄채소볶음": {
+      "zh": "火腿蔬菜炒",
+      "en": "Stir-fried Ham and Vegetables",
+      "note_zh": "火腿与蔬菜一同翻炒而成",
+      "note_en": "Stir-fried ham with mixed vegetables",
+      "learned_at": "2026-11-30",
+      "source": "deepseek-two-pass",
+      "search_confirmed": false,
+      "review_verdict": "confirm",
       "confidence": "high"
     },
     "햄치즈딸기잼샌드위치": {
@@ -21652,7 +22015,7 @@
       "note_en": "Sliced smoked duck served with seasoned chive salad",
       "learned_at": "2026-10-12",
       "source": "deepseek-two-pass",
-      "search_confirmed": true,
+      "search_confirmed": false,
       "confidence": "high"
     },
     "훈제오리고추장불고기": {
