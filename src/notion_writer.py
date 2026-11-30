@@ -3,6 +3,7 @@ import logging
 from collections.abc import Callable
 from datetime import date
 from typing import Literal, NotRequired, TypedDict
+from urllib.parse import quote
 
 import httpx
 from tenacity import (
@@ -525,11 +526,34 @@ class NotionWriter:
         results = resp.get("results") or []
         return results[0]["id"] if results else None
 
+    async def _find_existing_summary(self, title: str) -> str | None:
+        cursor = None
+        while True:
+            path = f"/blocks/{self.parent_page_id}/children?page_size=100"
+            if cursor:
+                path += f"&start_cursor={quote(cursor, safe='')}"
+            response = await self._http("GET", path)
+            for block in response.get("results", []):
+                if block.get("type") == "child_page" and block["child_page"]["title"] == title:
+                    page = await self._http("GET", f"/pages/{block['id']}")
+                    if not page.get("url"):
+                        raise RuntimeError("Existing weekly summary is missing its URL")
+                    log.info("reusing weekly summary: %s", page["url"])
+                    return page["url"]
+            if not response.get("has_more"):
+                return None
+            cursor = response.get("next_cursor")
+            if not cursor:
+                raise RuntimeError("Weekly summary lookup is missing its pagination cursor")
+
     async def build_summary_page(
         self,
         bundle: TranslatedWeeklyBundle,
         meals: list[MealRow],
     ) -> str:
+        existing_url = await self._find_existing_summary(_summary_page_title(bundle))
+        if existing_url:
+            return existing_url
         resp = await self._http("POST", "/pages", json={
             "parent": {"type": "page_id", "page_id": self.parent_page_id},
             "properties": {

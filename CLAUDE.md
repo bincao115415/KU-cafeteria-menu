@@ -6,7 +6,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ```bash
 pip install -e ".[dev]"                          # install + test deps
-pytest                                           # full suite (164 tests)
+pytest                                           # full suite (175 tests)
 pytest tests/test_notion_writer.py -v            # single file
 pytest tests/test_notion_writer.py::test_publish_happy_path -v   # single test
 ruff check src tests                             # lint (fix with --fix)
@@ -45,6 +45,8 @@ fetch_all (httpx, tenacity retry) → parse_cafeteria_page (BS4 day-major rowspa
 **Retry semantics.** `_http` uses tenacity `wait_exponential(min=1, max=30)` on `_Retryable` (raised for 429/5xx). The `Retry-After` response header is LOGGED for observability but NOT honored — honoring it compounds with tenacity's own backoff and produces double-waits. If you add retry logic elsewhere, match this pattern.
 
 **Publication success.** `NotionWriter.publish` skips the summary page for any failed meal, empty publication or upstream error. `run_once` marks `done` only when there are no upstream errors, at least one successful meal write, zero failed writes and a summary URL. Failure saves the translation cache, records `failed`, preserves `last_sent_week` and exits nonzero; later triggers retry through existing composite-key upserts. Dry-run bypasses the done check and never persists state or cache, commits or writes to Notion.
+
+**Publication concurrency and recovery.** All weekly workflow runs share the `ku-cafeteria-menu-publish` concurrency group with `cancel-in-progress: false`. Checkout uses `github.ref_name` so a queued run reads the branch's latest state. A failed Git commit/push returns `state_sync_failed` and a nonzero CLI status while preserving the actual Notion result in local state. Summary creation first paginates the configured parent's children and reuses an exact-title weekly child page, preserving its content; a lookup error must not fall back to creating a duplicate.
 
 **Photo resolution.** `src/photos.resolve_photo_url` checks `data/photos/<cafeteria_id>/<slug>.<ext>` first (extensions tried in order: `jpg, jpeg, png, webp`). Local hits return a `raw.githubusercontent.com/...` URL. Only if local misses AND `unsplash_key` is set AND `name_en` is non-empty and not `"[translation failed]"` does it fall back to Unsplash. `slugify_ko` uses `python-slugify` with a `sha1()[:10]` fallback for pure-symbol names.
 

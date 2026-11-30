@@ -18,11 +18,19 @@ on:
 permissions:
   contents: write
 
+# Scheduled, manual and dry runs share the same Notion destination and Git state.
+concurrency:
+  group: ku-cafeteria-menu-publish
+  cancel-in-progress: false
+
 jobs:
   run:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
+        with:
+          # A queued run must see state committed after it was dispatched.
+          ref: ${{ github.ref_name }}
       - uses: actions/setup-python@v6
         with:
           python-version: "3.11"

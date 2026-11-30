@@ -268,9 +268,35 @@ async def test_empty_dry_run_does_not_change_state_or_commit(pipeline):
 
 @pytest.mark.parametrize("result,exit_code", [
     ("publish_failed", 1), ("failed_silent", 1), ("dry_run_failed", 1),
+    ("state_sync_failed", 1),
     ("published", 0), ("pending", 0), ("skipped_already_sent", 0),
 ])
 def test_cli_reports_failures(result, exit_code):
     from src.main import main
     with patch("sys.argv", ["menu"]), patch("src.main.run_once", AsyncMock(return_value=result)):
         assert main() == exit_code
+
+
+@pytest.mark.asyncio
+@freeze_time("2026-04-20 01:30:00")
+@pytest.mark.parametrize("published", [True, False])
+async def test_state_push_failure_is_reported_without_misrepresenting_notion_result(pipeline, published):
+    if not published:
+        pipeline["writer"].publish.return_value = {
+            "meals_inserted": 0, "meals_updated": 0,
+            "meals_failed": 10, "summary_page_url": None,
+        }
+    with patch("src.main.git_commit_and_push", return_value=False):
+        assert await run_once(trigger_index=0, total_triggers=3) == "state_sync_failed"
+    state = json.loads((pipeline["data"] / "state.json").read_text())
+    assert state["status"] == ("done" if published else "failed")
+    assert state["last_sent_week"] == ("2026-04-20" if published else "2026-04-13")
+
+
+@pytest.mark.asyncio
+@freeze_time("2026-04-20 01:30:00")
+@pytest.mark.parametrize("trigger_index", [0, 2])
+async def test_empty_menu_state_push_failure_is_also_reported(pipeline, trigger_index):
+    pipeline["fetch"].return_value = [("science_student", None, "timeout")]
+    with patch("src.main.git_commit_and_push", return_value=False):
+        assert await run_once(trigger_index=trigger_index, total_triggers=3) == "state_sync_failed"

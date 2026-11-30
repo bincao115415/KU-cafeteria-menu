@@ -93,9 +93,20 @@ published, and does not change the cache, state files, Git, or Notion.
 
 A week becomes `done` only when input processing has no fetch/parse/translation
 errors, at least one meal row is written, all meal upserts succeed, and the weekly
-summary page is created. Any incomplete publication records `failed`, preserves
+summary page is available. Any incomplete publication records `failed`, preserves
 the previous `last_sent_week`, and exits with code 1 so Actions shows the failure.
 Successful translations are saved even when publication fails.
+
+Scheduled runs, manual runs and dry-runs share one GitHub Actions concurrency
+group. The active run is allowed to finish; a waiting run checks out the latest
+commit of its branch when it starts, so it reads newly committed completion state.
+
+If a state/cache commit or push fails, the CLI returns `state_sync_failed` with
+exit code 1. Notion may already contain the successfully published menu. A retry
+updates existing meal rows and reuses the exact-title weekly child page under the
+configured parent instead of creating another summary. Existing summary content
+is preserved. If that lookup fails, publication fails rather than creating a
+possible duplicate.
 
 For a full check in GitHub Actions without republishing an already completed
 week, run **Weekly cafeteria menu** manually with `dry_run` enabled. Scheduled

@@ -36,6 +36,107 @@ def _bundle_with_dishes(categories: dict[str, list[DishTranslated]]) -> Translat
     return TranslatedWeeklyBundle(week_start=date(2026, 4, 20), cafeterias=[cm])
 
 
+def _no_existing_summary():
+    respx.get("https://api.notion.com/v1/blocks/pid/children").mock(
+        return_value=httpx.Response(200, json={"results": [], "has_more": False}))
+
+
+@pytest.mark.asyncio
+@respx.mock
+async def test_retry_after_lost_state_reuses_weekly_summary_after_pagination():
+    title = "2026/04/20 周菜单 · KU 食堂"
+    requests = []
+
+    def children(request):
+        requests.append(request)
+        if request.url.params.get("start_cursor") == "next-page":
+            return httpx.Response(200, json={
+                "results": [{"id": "existing-summary", "type": "child_page",
+                             "child_page": {"title": title}}], "has_more": False,
+            })
+        return httpx.Response(200, json={
+            "results": [{"id": "old-summary", "type": "child_page",
+                         "child_page": {"title": "2026/04/13 周菜单 · KU 食堂"}}],
+            "has_more": True, "next_cursor": "next-page",
+        })
+
+    respx.get("https://api.notion.com/v1/blocks/pid/children").mock(side_effect=children)
+    respx.get("https://api.notion.com/v1/pages/existing-summary").mock(
+        return_value=httpx.Response(200, json={"url": "https://www.notion.so/existing-summary"}))
+    create = respx.post("https://api.notion.com/v1/pages").mock(
+        return_value=httpx.Response(200, json={"url": "https://www.notion.so/duplicate"}))
+    async with NotionWriter(token="tk", database_id="dbid", parent_page_id="pid") as writer:
+        url = await writer.build_summary_page(_bundle_with_dishes({}), [])
+    assert url == "https://www.notion.so/existing-summary"
+    assert len(requests) == 2
+    assert requests[0].url.params["page_size"] == "100"
+    assert not create.called
+    assert not any(call.request.method == "PATCH" for call in respx.calls)
+
+
+@pytest.mark.asyncio
+@respx.mock
+async def test_summary_lookup_failure_does_not_create_a_possible_duplicate():
+    respx.get("https://api.notion.com/v1/blocks/pid/children").mock(
+        return_value=httpx.Response(403, json={"message": "access denied"}))
+    create = respx.post("https://api.notion.com/v1/pages").mock(
+        return_value=httpx.Response(200, json={"url": "https://www.notion.so/duplicate"}))
+    async with NotionWriter(token="tk", database_id="dbid", parent_page_id="pid") as writer:
+        with pytest.raises(RuntimeError, match="403"):
+            await writer.build_summary_page(_bundle_with_dishes({}), [])
+    assert not create.called
+
+
+@pytest.mark.asyncio
+@respx.mock
+async def test_successful_publication_with_stale_state_does_not_duplicate_rows_or_summary(monkeypatch):
+    monkeypatch.setattr("src.notion_writer.resolve_photo_url", lambda *a, **k: None)
+    stored_rows = {}
+    summary_pages = []
+
+    def query(request):
+        import json
+        meal = json.loads(request.content)["filter"]["and"][3]["select"]["equals"]
+        return httpx.Response(200, json={"results": [{"id": stored_rows[meal]}]
+                                        if meal in stored_rows else []})
+
+    def create(request):
+        import json
+        body = json.loads(request.content)
+        if body["parent"].get("database_id"):
+            meal = body["properties"]["Meal"]["select"]["name"]
+            assert meal not in stored_rows
+            stored_rows[meal] = f"row-{len(stored_rows)}"
+            return httpx.Response(200, json={"id": stored_rows[meal]})
+        summary_pages.append(body)
+        return httpx.Response(200, json={"id": "summary", "url": "https://www.notion.so/summary"})
+
+    def children(request):
+        return httpx.Response(200, json={"has_more": False, "results": [
+            {"id": "summary", "type": "child_page",
+             "child_page": {"title": "2026/04/20 周菜单 · KU 食堂"}}
+        ] if summary_pages else []})
+
+    respx.post("https://api.notion.com/v1/databases/dbid/query").mock(side_effect=query)
+    respx.post("https://api.notion.com/v1/pages").mock(side_effect=create)
+    respx.get("https://api.notion.com/v1/blocks/pid/children").mock(side_effect=children)
+    respx.get("https://api.notion.com/v1/pages/summary").mock(
+        return_value=httpx.Response(200, json={"url": "https://www.notion.so/summary"}))
+    updates = [respx.patch(f"https://api.notion.com/v1/pages/row-{i}").mock(
+        return_value=httpx.Response(200, json={"id": f"row-{i}"})) for i in range(2)]
+    bundle = _bundle_with_dishes({cat: [DishTranslated(name_ko="밥", name_zh="米饭", name_en="Rice")]
+                                  for cat in ("중식", "석식")})
+    async with NotionWriter(token="tk", database_id="dbid", parent_page_id="pid") as writer:
+        first = await writer.publish(bundle)
+        second = await writer.publish(bundle)
+    assert first["meals_inserted"] == 2
+    assert second["meals_inserted"] == 0
+    assert second["meals_updated"] == 2
+    assert first["summary_page_url"] == second["summary_page_url"] == "https://www.notion.so/summary"
+    assert len(summary_pages) == 1
+    assert all(route.call_count == 1 for route in updates)
+
+
 def test_classify_meal_by_korean_label():
     assert classify_meal("중식B") == "午餐"
     assert classify_meal("석식") == "晚餐"
@@ -77,6 +178,7 @@ async def test_publish_empty_bundle_is_not_a_successful_summary():
 @pytest.mark.asyncio
 @respx.mock
 async def test_partial_publish_retry_updates_existing_meal_without_duplicates(monkeypatch):
+    _no_existing_summary()
     import json
 
     monkeypatch.setattr("src.notion_writer.resolve_photo_url", lambda *a, **k: None)
@@ -140,6 +242,7 @@ def test_low_confidence_translation_shows_korean_in_rows_and_summary():
 @pytest.mark.asyncio
 @respx.mock
 async def test_summary_failure_retry_updates_rows_and_retries_only_summary_creation(monkeypatch):
+    _no_existing_summary()
     monkeypatch.setattr("src.notion_writer.resolve_photo_url", lambda *a, **k: None)
     respx.post("https://api.notion.com/v1/databases/dbid/query").mock(side_effect=[
         httpx.Response(200, json={"results": []}),
@@ -370,6 +473,7 @@ def test_render_dishes_text_includes_price_when_set():
 @pytest.mark.asyncio
 @respx.mock
 async def test_build_summary_page_creates_expected_blocks():
+    _no_existing_summary()
     captured: dict = {}
 
     def respond(req):
@@ -497,6 +601,7 @@ def test_summary_card_layout_inserts_dividers_between_days():
 @pytest.mark.asyncio
 @respx.mock
 async def test_build_summary_page_empty_cafeteria_renders_placeholder():
+    _no_existing_summary()
     # Cafeteria parses but has no dishes → H2 + italic "本周该食堂未提供数据"
     cm_empty = TranslatedCafeteriaMenu(
         cafeteria_id="anam",
@@ -522,6 +627,7 @@ async def test_build_summary_page_empty_cafeteria_renders_placeholder():
 @pytest.mark.asyncio
 @respx.mock
 async def test_publish_happy_path(monkeypatch):
+    _no_existing_summary()
     monkeypatch.setattr("src.notion_writer.resolve_photo_url", lambda *a, **k: None)
     respx.post("https://api.notion.com/v1/databases/dbid/query").mock(
         return_value=httpx.Response(200, json={"results": []})
@@ -617,6 +723,7 @@ async def test_publish_suppresses_summary_even_when_only_one_of_four_meals_fails
 @pytest.mark.asyncio
 @respx.mock
 async def test_publish_returns_none_summary_url_when_summary_build_raises(monkeypatch):
+    _no_existing_summary()
     # Upserts succeed, but summary /pages call returns 4xx →
     # build_summary_page raises → publish swallows, returns summary_page_url=None.
     monkeypatch.setattr("src.notion_writer.resolve_photo_url", lambda *a, **k: None)

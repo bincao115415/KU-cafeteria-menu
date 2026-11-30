@@ -81,14 +81,16 @@ async def run_once(
                 status="failed_silent",
             )
             state.persist()
-            _commit_state(this_monday, "failed_silent")
+            if not _commit_state(this_monday, "failed_silent"):
+                return "state_sync_failed"
             return "failed_silent"
         state.update(
             last_run_at=datetime.now(KST).isoformat(timespec="seconds"),
             status="pending",
         )
         state.persist()
-        _commit_state(this_monday, "pending")
+        if not _commit_state(this_monday, "pending"):
+            return "state_sync_failed"
         return "pending"
 
     settings = load_settings(require_notion=not dry_run)
@@ -169,15 +171,18 @@ async def run_once(
 
     msg = (f"chore(cache): learn {len(cache.new_keys)} dishes for week {this_monday}; "
            f"status={'done' if success else 'failed'}")
-    git_commit_and_push(
+    synced = git_commit_and_push(
         [DATA / "translations.json", DATA / "state.json"],
         message=msg, repo_dir=REPO,
     )
+    if not synced:
+        log.error("state/cache push failed; Notion result is recorded locally, but remote state is stale")
+        return "state_sync_failed"
     return "published" if success else "publish_failed"
 
 
-def _commit_state(this_monday, status: str) -> None:
-    git_commit_and_push(
+def _commit_state(this_monday, status: str) -> bool:
+    return git_commit_and_push(
         [DATA / "state.json"],
         message=f"chore(state): {status} for week {this_monday}",
         repo_dir=REPO,
@@ -200,7 +205,7 @@ def main() -> int:
         dry_run=args.dry_run,
     ))
     log.info("run_once → %s", result)
-    return 1 if result in {"publish_failed", "failed_silent", "dry_run_failed"} else 0
+    return 1 if result in {"publish_failed", "failed_silent", "dry_run_failed", "state_sync_failed"} else 0
 
 
 if __name__ == "__main__":

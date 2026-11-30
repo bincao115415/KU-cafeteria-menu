@@ -1,8 +1,9 @@
 import json
+import subprocess
 
 import pytest
 
-from src.cache import StateFile, TranslationCache
+from src.cache import StateFile, TranslationCache, git_commit_and_push
 
 
 def _entry(**over) -> dict:
@@ -125,3 +126,39 @@ def test_invalid_cached_values_are_retranslated(tmp_cache, entry):
 def test_model_review_does_not_claim_external_source_verification(tmp_cache):
     tmp_cache.set("된장찌개", _entry(search_confirmed=True))
     assert tmp_cache.get("된장찌개")["search_confirmed"] is False
+
+
+def test_real_git_rejected_stale_runner_cannot_overwrite_committed_success(tmp_path):
+    def git(repo, *args):
+        return subprocess.run(["git", "-C", str(repo), *args],
+                              check=True, capture_output=True, text=True).stdout
+
+    remote = tmp_path / "origin.git"
+    subprocess.run(["git", "init", "--bare", str(remote)], check=True, capture_output=True)
+    seed = tmp_path / "seed"
+    seed.mkdir()
+    git(seed, "init", "-b", "main")
+    git(seed, "config", "user.name", "Menu Test")
+    git(seed, "config", "user.email", "menu-test@example.com")
+    (seed / "state.json").write_text(json.dumps({"status": "failed"}))
+    git(seed, "add", "state.json")
+    git(seed, "commit", "-m", "initial")
+    git(seed, "remote", "add", "origin", str(remote))
+    git(seed, "push", "-u", "origin", "main")
+
+    runners = []
+    for name in ("first", "stale"):
+        runner = tmp_path / name
+        subprocess.run(["git", "clone", "--branch", "main", str(remote), str(runner)],
+                       check=True, capture_output=True)
+        git(runner, "config", "user.name", "Menu Test")
+        git(runner, "config", "user.email", "menu-test@example.com")
+        runners.append(runner)
+
+    first, stale = runners
+    (first / "state.json").write_text(json.dumps({"status": "done", "last_sent_week": "2026-11-30"}))
+    assert git_commit_and_push([first / "state.json"], "successful run", first) is True
+    (stale / "state.json").write_text(json.dumps({"status": "failed", "last_run_at": "later"}))
+    assert git_commit_and_push([stale / "state.json"], "stale failed run", stale) is False
+    committed = json.loads(git(seed, "--git-dir", str(remote), "show", "main:state.json"))
+    assert committed == {"status": "done", "last_sent_week": "2026-11-30"}
