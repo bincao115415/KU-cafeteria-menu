@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-11-30T11:01:40+09:00",
+  "updated_at": "2026-11-30T11:16:37+09:00",
   "entries": {
     "\"베이컨깍두기볶음밥": {
       "zh": "培根萝卜块炒饭",
@@ -3140,8 +3140,8 @@
       "confidence": "high"
     },
     "금일 학교 시설 문제로 인한 정전으로": {
-      "zh": "因学校设施问题导致的停电",
-      "en": "Power Outage Due to School Facility Issues",
+      "zh": "因学校设施问题导致今日停电",
+      "en": "Power Outage Today Due to School Facility Issues",
       "note_zh": null,
       "note_en": null,
       "learned_at": "2026-11-30",
@@ -8874,7 +8874,7 @@
     "무짠치채무침": {
       "zh": "萝卜缨拌菜",
       "en": "Mu-jjanchi Salad",
-      "note_zh": "萝卜缨腌菜调味凉拌，具体配方待核对",
+      "note_zh": "萝卜缨腌菜调味凉拌，待核对具体配方",
       "note_en": "Seasoned radish greens salad; exact recipe to verify",
       "learned_at": "2026-11-30",
       "source": "deepseek-two-pass",
