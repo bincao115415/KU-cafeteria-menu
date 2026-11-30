@@ -6,7 +6,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ```bash
 pip install -e ".[dev]"                          # install + test deps
-pytest                                           # full suite (155 tests)
+pytest                                           # full suite (164 tests)
 pytest tests/test_notion_writer.py -v            # single file
 pytest tests/test_notion_writer.py::test_publish_happy_path -v   # single test
 ruff check src tests                             # lint (fix with --fix)
@@ -33,6 +33,8 @@ fetch_all (httpx, tenacity retry) → parse_cafeteria_page (BS4 day-major rowspa
 **Meal-per-row Notion schema:** Each row is `(cafeteria × day × 午餐/晚餐)`, not per-dish. Composite title `YYYY-MM-DD Day · Cafeteria · Meal`. Dedup uses a composite filter on `(Week, Day, Cafeteria, Meal)` — `_find_existing` → PATCH if found, POST if not. This makes the whole pipeline idempotent across retries.
 
 **Meal classification:** `classify_meal(category_ko)` routes any category containing `석식` to 晚餐, everything else to 午餐. `config.is_published_category` excludes breakfast and cafeteria-specific hidden meals both before translation and during meal grouping. Keep these filters consistent.
+
+**Bilingual source cells:** After removing metadata, `parser._split_dishes` prefers Korean lines within each content cell, excluding repeated English translations. English-only cells remain intact. Three-cell continuation rows below a lunch rowspan contain `[sub-category, content, extra]`; the content is the second cell, not the final notes cell.
 
 ## Invariants that bite if violated
 

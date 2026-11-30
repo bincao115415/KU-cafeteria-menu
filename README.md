@@ -108,6 +108,10 @@ trigger, a failed week needs a manual workflow rerun.
 
 ## Translation quality
 
+- Within a bilingual menu cell, Korean dish lines take precedence over the
+  repeated English translation. English-only cells and Korean dish names with
+  Latin brand names are retained. Lunch continuation rows below merged table
+  cells are parsed so the second lunch option is included.
 - Breakfast and other meal categories excluded from publication are filtered
   before translation, avoiding unnecessary model calls and unrelated failures.
 - Compound menu lines must preserve the original Korean letters and digits in

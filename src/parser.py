@@ -21,6 +21,7 @@ _SECTION_MARKER_RE = re.compile(r"\[([^\]]+)\]")
 _PRICE_ONLY_RE = re.compile(r"^(?:₩\s*)?\d[\d,]*(?:\s*(?:원|₩))?$")
 _ORIGIN_LINE_RE = re.compile(r"^\([^)]*:[^)]*\)$")
 _META_LINE_RE = re.compile(r"^(?:Small\s+Large|Small|Large|면류|밥류|한식|요리류|런치|디너)$", re.IGNORECASE)
+_HANGUL_RE = re.compile(r"[\u1100-\u11ff\u3130-\u318f\uac00-\ud7a3]")
 
 
 def _find_menu_table(soup: BeautifulSoup):
@@ -106,7 +107,10 @@ def _split_dishes(cell_text: str) -> list[DishRaw]:
         if not line or _PRICE_ONLY_RE.fullmatch(line) or _META_LINE_RE.fullmatch(line):
             continue
         dishes.append(DishRaw(name_ko=line, raw_text=line))
-    return dishes
+    # A bilingual content cell repeats its Korean menu in English. Keep one
+    # source version, after excluding metadata that may itself contain Hangul.
+    korean_dishes = [dish for dish in dishes if _HANGUL_RE.search(dish.name_ko)]
+    return korean_dishes or dishes
 
 
 def parse_cafeteria_page(
@@ -154,10 +158,11 @@ def parse_cafeteria_page(
 
             category = data_cells[0].get_text(" ", strip=True)
             # Columns: 식단구분(category) | 식단제목(title) | 식단내용(dishes) | 기타정보(extra).
-            # Empty rows collapse to a single colspan cell: [category, content].
-            if len(data_cells) >= 3:
+            # A continuation below a rowspan omits the parent category column:
+            # [sub-category, content, extra]. Empty rows use [category, content].
+            if len(data_cells) >= 4:
                 content_cell = data_cells[2]
-            elif len(data_cells) == 2:
+            elif len(data_cells) >= 2:
                 content_cell = data_cells[1]
             else:
                 continue
