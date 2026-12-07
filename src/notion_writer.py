@@ -166,6 +166,8 @@ _TABLE_CELL_SOFT_LIMIT = 1800
 
 def _review_note(dish: DishLine) -> str:
     if dish.get("confidence") == "low":
+        if not dish["name_zh"] and not dish["name_en"]:
+            return " ⚠ 原文整行，拆分待核对"
         return f" ⚠ 待核对（{dish['name_ko']}）"
     if dish.get("confidence") == "failed":
         return f" ⚠ 翻译失败（{dish['name_ko']}）"

@@ -147,7 +147,7 @@ async def test_same_dish_across_days_resolved_once(empty_cache):
 async def test_compound_menu_line_is_split_before_translation(empty_cache):
     async def chat_json(user: str, *, system: str | None = None):
         if user.startswith("메뉴 줄:"):
-            return {"items": ["폭찹스테이크덮밥", "유부장국", "콩도너츠", "단무지"]}
+            return {"split_after": [1, 2, 3]}
         mapping = {
             "폭찹스테이크덮밥": {"zh": "猪排盖饭", "en": "Pork Chop Rice Bowl", "note_zh": None, "note_en": None},
             "유부장국": {"zh": "油豆腐汤", "en": "Fried Tofu Soup", "note_zh": None, "note_en": None},
@@ -193,18 +193,54 @@ async def test_invalid_review_revision_preserves_first_pass_at_low_confidence(em
 
 
 @pytest.mark.asyncio
-@pytest.mark.parametrize("payload", [
-    {"items": ["소고기", "유부장국", "콩도너츠", "단무지"]},
-    {"items": ["폭찹스테이크덮밥", "단무지"]},
-    {"items": [{"name": "폭찹스테이크덮밥"}]},
-    {"items": []}, {"items": "폭찹스테이크덮밥"},
+@pytest.mark.parametrize("name,cuts,expected", [
+    ("월드셰프-톰카까이 사모사 쌀밥 단무지 배추김치 양배추샐러드", [1, 2, 3, 4, 5],
+     ["월드셰프-톰카까이", "사모사", "쌀밥", "단무지", "배추김치", "양배추샐러드"]),
+    ("김동욱의  마파두부덮밥 탕수육 계란팟국 해파리냉채", [2, 3, 4],
+     ["김동욱의  마파두부덮밥", "탕수육", "계란팟국", "해파리냉채"]),
+    ("건탁&진우의 순두부찌개 생선가스&타르타르 채소잡채", [2, 3],
+     ["건탁&진우의 순두부찌개", "생선가스&타르타르", "채소잡채"]),
+    ("명원&진환이의 육회비빔밥 치킨까스*허니머스타드 배추김치/깍두기", [2, 3],
+     ["명원&진환이의 육회비빔밥", "치킨까스*허니머스타드", "배추김치/깍두기"]),
+    ("Soybean Paste Stew with Tofu", [], ["Soybean Paste Stew with Tofu"]),
 ])
-async def test_compound_split_rejects_invented_or_missing_source_text(empty_cache, payload):
+async def test_split_positions_preserve_the_actual_source_text(empty_cache, name, cuts, expected):
+    client = AsyncMock()
+    client.chat_json.return_value = {"split_after": cuts}
+    raw = DishRaw(name_ko=name, raw_text=name)
+    expanded = await Translator(client, empty_cache)._expand_raw_dish(raw)
+    assert [item.name_ko for item in expanded] == expected
+    assert all(item.raw_text == name for item in expanded)
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize("payload", [
+    {"items": ["소고기", "단무지"]}, {}, {"split_after": None},
+    {"split_after": [0]}, {"split_after": [4]}, {"split_after": [1, 1]},
+    {"split_after": [3, 2]}, {"split_after": [True]}, {"split_after": ["1"]},
+    {"split_after": [1.0]}, {"split_after": "1,2"},
+])
+async def test_invalid_split_keeps_original_menu_and_processes_other_dishes(empty_cache, payload):
+    source = "폭찹스테이크덮밥 유부장국 콩도너츠 단무지"
     client = AsyncMock()
     client.chat_json.return_value = payload
-    with pytest.raises(ValueError, match="split"):
-        await Translator(client, empty_cache).translate_menu(
-            _menu_with(["폭찹스테이크덮밥 유부장국 콩도너츠 단무지"]))
+    out = await Translator(client, empty_cache).translate_menu(_menu_with([source, "유부장국"]))
+    raw, translated = out.days[0].categories["식사"]
+    assert (raw.name_ko, raw.name_zh, raw.name_en, raw.confidence) == (source, "", "", "low")
+    assert translated.name_zh == "油豆腐清汤"
+    assert not out.errors
+    assert source not in empty_cache
+    assert client.chat_json.await_count == 1
+    client.chat_reflect.assert_not_awaited()
+
+
+@pytest.mark.asyncio
+async def test_split_api_failure_remains_a_reported_error(empty_cache):
+    client = AsyncMock()
+    client.chat_json.side_effect = RuntimeError("upstream boom")
+    translator = Translator(client, empty_cache)
+    with pytest.raises(RuntimeError, match="upstream boom"):
+        await translator.translate_menu(_menu_with(["폭찹스테이크덮밥 유부장국 콩도너츠 단무지"]))
     assert not empty_cache.new_keys
 
 

@@ -125,8 +125,10 @@ trigger, a failed week needs a manual workflow rerun.
   cells are parsed so the second lunch option is included.
 - Breakfast and other meal categories excluded from publication are filtered
   before translation, avoiding unnecessary model calls and unrelated failures.
-- Compound menu lines must preserve the original Korean letters and digits in
-  order when split. Invalid splits fail the attempt so a later trigger can retry.
+- For compound menu lines, the model supplies cut positions and the program
+  copies the dishes directly from the source. If the positions are invalid, the
+  full source line is published with a review label and stays out of the
+  translation cache. API errors and failed translations still block publication.
 - Both Chinese and English names must be nonempty strings. Failed translations
   are not cached; low-confidence model translations are reconsidered on the next
   run rather than trusted permanently.

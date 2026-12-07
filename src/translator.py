@@ -1,4 +1,5 @@
 import asyncio
+import json
 import logging
 import re
 from datetime import datetime
@@ -36,15 +37,13 @@ _SYSTEM_PASS2 = """你在审阅另一个 LLM 对韩国料理菜名的翻译。�
 - "no_signal" 如果你不确定。
 严格只输出 JSON:{"verdict": "confirm"|"revise"|"no_signal", "revised": {...}}。revised 仅在 verdict==revise 时需要。"""
 
-_SYSTEM_SPLIT = """你在整理韩国大学食堂菜单。输入可能是单个菜名, 也可能是一整行套餐菜单。
-任务: 只输出 JSON:{"items": ["韩文菜名1", "韩文菜名2", ...]}。
-规则:
-- 如果输入本来就是单个菜名, 返回单元素数组。
-- 如果输入是一整行套餐, 按上菜顺序拆成单独菜名。
-- 保留韩文原文, 不要翻译, 不要改写。
-- 完整保留所有菜品及其顺序；不得添加、遗漏、改写或重复原文中的字词。
-- 酱汁和做法应尽量与所属菜品放在同一项，不要把 '치킨까스*허니머스타드' 拆成两道菜。
-- 输入已去除价格、产地和宣传性人名抬头，保留其余原文。"""
+_SYSTEM_SPLIT = """你在整理韩国大学食堂菜单。输入是按原文顺序编号的词，编号从 1 开始。
+只输出 JSON {"split_after": [编号, ...]}，表示在哪些词后开始下一道菜。
+- 按升序给出整数编号。最后一个词后不切分，因此不返回最后一个词的编号。
+- 整行只有一道菜时，返回 {"split_after": []}。
+- 人名前缀、宣传标签、做法、酱汁和所属菜品放在同一组。
+- 例：{"1":"김동욱의","2":"마파두부덮밥","3":"쌀밥","4":"배추김치"} → {"split_after": [2, 3]}。
+由程序从原文截取菜名。只返回切分位置。"""
 
 
 class ChatClient(Protocol):
@@ -79,35 +78,40 @@ class Translator:
         return len(stripped.split()) >= 4
 
     @staticmethod
-    def _normalized_segment_items(payload: dict, fallback: str) -> list[str]:
-        raw_items = payload.get("items") or payload.get("dishes") or []
-        if not isinstance(raw_items, list) or not raw_items or any(
-            not isinstance(item, str) or not item.strip() for item in raw_items
+    def _split_source(name: str, words: list[re.Match[str]], payload: dict) -> list[str]:
+        cuts = payload.get("split_after")
+        if (
+            not isinstance(cuts, list)
+            or any(type(cut) is not int or not 1 <= cut < len(words) for cut in cuts)
+            or cuts != sorted(set(cuts))
         ):
-            raise ValueError("invalid menu split: expected nonempty Korean strings")
-        items = [item.strip() for item in raw_items]
-        # Ignore separators, but require every original letter/digit in order.
-        source = "".join(ch for ch in fallback if ch.isalnum())
-        segmented = "".join(ch for item in items for ch in item if ch.isalnum())
-        if source != segmented:
-            raise ValueError("invalid menu split: changed or omitted source text")
-        return items
+            raise ValueError("invalid menu split positions")
 
-    async def _expand_raw_dish(self, raw: DishRaw) -> list[DishRaw]:
-        name = re.sub(r"^\S+이의\s+", "", raw.name_ko.strip())
+        # The model chooses spaces between words. All text within each dish
+        # comes from the original line, including punctuation and modifiers.
+        boundaries = [0, *cuts, len(words)]
+        return [
+            name[words[start].start():words[end - 1].end()]
+            for start, end in zip(boundaries, boundaries[1:], strict=False)
+        ]
+
+    async def _expand_raw_dish(self, raw: DishRaw) -> list[DishRaw | DishTranslated]:
+        name = raw.name_ko.strip()
         if not self._looks_like_compound_line(name):
             return [raw]
+        words = list(re.finditer(r"\S+", name))
+        numbered = dict(enumerate((word.group() for word in words), start=1))
+        async with self._sem:
+            split = await self.client.chat_json(
+                f"메뉴 줄:{json.dumps(numbered, ensure_ascii=False)}",
+                system=_SYSTEM_SPLIT,
+            )
         try:
-            async with self._sem:
-                split = await self.client.chat_json(
-                    f"메뉴 줄:{name}",
-                    system=_SYSTEM_SPLIT,
-                )
-            items = self._normalized_segment_items(split, name)
-            return [DishRaw(name_ko=item, raw_text=raw.raw_text) for item in items]
-        except Exception as e:
-            log.warning("menu split failed for %s: %s", raw.name_ko, e)
-            raise ValueError(f"menu split failed for {raw.name_ko}") from e
+            items = self._split_source(name, words, split)
+        except ValueError:
+            log.warning("invalid menu split positions; preserving original line: %s", name)
+            return [DishTranslated(name_ko=raw.name_ko, name_zh="", name_en="", confidence="low")]
+        return [DishRaw(name_ko=item, raw_text=raw.raw_text) for item in items]
 
     async def translate_menu(self, menu: CafeteriaMenu) -> TranslatedCafeteriaMenu:
         errors: list[str] = []
@@ -128,20 +132,19 @@ class Translator:
         ])
         expanded_by_raw = dict(zip(unique_raws.keys(), expanded_results, strict=True))
 
-        normalized_days: list[dict[str, list[DishRaw]]] = []
+        normalized_days: list[dict[str, list[DishRaw | DishTranslated]]] = []
         for categories in visible_days:
-            expanded_categories: dict[str, list[DishRaw]] = {}
-            for cat, ds in categories.items():
-                expanded: list[DishRaw] = []
-                for d in ds:
-                    expanded.extend(expanded_by_raw.get(d.name_ko, [d]))
-                expanded_categories[cat] = expanded
-            normalized_days.append(expanded_categories)
+            normalized_days.append({
+                cat: [item for dish in dishes for item in expanded_by_raw[dish.name_ko]]
+                for cat, dishes in categories.items()
+            })
 
         unique_keys: dict[str, DishRaw] = {}
         for categories in normalized_days:
             for cat_dishes in categories.values():
                 for d in cat_dishes:
+                    if isinstance(d, DishTranslated):  # Unsplit source line for review.
+                        continue
                     try:
                         k = normalize_dish_name(d.name_ko)
                     except ValueError:
@@ -224,6 +227,9 @@ class Translator:
             for cat, ds in categories.items():
                 tcat[cat] = []
                 for d in ds:
+                    if isinstance(d, DishTranslated):
+                        tcat[cat].append(d)
+                        continue
                     try:
                         k = normalize_dish_name(d.name_ko)
                     except ValueError:

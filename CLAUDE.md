@@ -6,7 +6,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ```bash
 pip install -e ".[dev]"                          # install + test deps
-pytest                                           # full suite (175 tests)
+pytest                                           # full suite
 pytest tests/test_notion_writer.py -v            # single file
 pytest tests/test_notion_writer.py::test_publish_happy_path -v   # single test
 ruff check src tests                             # lint (fix with --fix)
@@ -50,7 +50,7 @@ fetch_all (httpx, tenacity retry) → parse_cafeteria_page (BS4 day-major rowspa
 
 **Photo resolution.** `src/photos.resolve_photo_url` checks `data/photos/<cafeteria_id>/<slug>.<ext>` first (extensions tried in order: `jpg, jpeg, png, webp`). Local hits return a `raw.githubusercontent.com/...` URL. Only if local misses AND `unsplash_key` is set AND `name_en` is non-empty and not `"[translation failed]"` does it fall back to Unsplash. `slugify_ko` uses `python-slugify` with a `sha1()[:10]` fallback for pure-symbol names.
 
-**Translation confidence levels.** `high` = pass-2 confirm or curated glossary entry, `medium` = valid pass-2 revision, `low` = uncertain or invalid review, `failed` = translation exception or invalid bilingual output. Low-confidence model cache entries are retranslated on the next run; explicit uncertain glossary entries retain their low confidence and Korean qualifier. `search_confirmed` is false for model review. Invalid compound-menu splits fail the cafeteria translation instead of being cached as single dishes. `_worst_confidence` in `notion_writer` uses `max` over an order dict so a single low dish tags the whole meal row as `low`.
+**Translation confidence levels.** `high` = pass-2 confirm or curated glossary entry, `medium` = valid pass-2 revision, `low` = uncertain or invalid review or an unsplit source line, `failed` = translation exception or invalid bilingual output. Low-confidence model cache entries are retranslated on the next run. Explicit uncertain glossary entries retain their low confidence and Korean qualifier. `search_confirmed` is false for model review. The model returns cut positions for compound menus. The program uses those positions to extract source text. Invalid positions keep the original line for review without adding it to the cache. `_worst_confidence` in `notion_writer` uses `max` over an order dict so a single low dish tags the whole meal row as `low`.
 
 **Storage discipline.** `data/translations.json` and `data/state.json` are committed back to the repo by the workflow (`git_commit_and_push` in `src/cache.py`). Don't add unbounded side-channel files; prefer recomputing from inputs. User photos live under `data/photos/` with `.gitkeep` sentinels per cafeteria; do not duplicate them on disk.
 

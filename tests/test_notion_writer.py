@@ -239,6 +239,20 @@ def test_low_confidence_translation_shows_korean_in_rows_and_summary():
     assert "待核对（헐랭이수육）" in text
 
 
+def test_unsplit_line_is_visible_once_and_marked_for_review_in_notion():
+    from src.notion_writer import _summary_dish_spans
+
+    original = "월드셰프-톰카까이 사모사 쌀밥 단무지 배추김치 양배추샐러드"
+    bundle = _bundle_with_dishes({"중식": [DishTranslated(
+        name_ko=original, name_zh="", name_en="", confidence="low")]})
+    [meal] = group_into_meals(bundle, lambda *args: None)
+    [dish] = meal["categories"][0]["dishes"]
+    for text in (_render_dishes_text(meal),
+                 "".join(span["text"]["content"] for span in _summary_dish_spans(dish))):
+        assert text.count(original) == 1
+        assert "原文整行，拆分待核对" in text
+
+
 @pytest.mark.asyncio
 @respx.mock
 async def test_summary_failure_retry_updates_rows_and_retries_only_summary_creation(monkeypatch):
